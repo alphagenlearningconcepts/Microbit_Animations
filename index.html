@@ -1,0 +1,1964 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Micro:bit Animations | Alphagen Learning</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --purple: #5e48c4;
+      --dark: #4936a9;
+      --pale: #eae7fe;
+      --ghost: #f5f4ff;
+      --yellow: #ffd071;
+      --coral: #ed5661;
+      --ink: #202034;
+      --green: #249b71;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--ghost);
+      color: var(--ink);
+      font-family: Poppins, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      margin: 12px 14px 0;
+      background: var(--purple);
+      color: white;
+      border-radius: 16px;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      background: var(--yellow);
+      color: #222;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    header strong {
+      font-size: 16px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .slide {
+      display: none;
+      width: min(1050px, 100%);
+      animation: appear 0.25s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0.4;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .tag {
+      text-align: center;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 8px 0 20px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+    }
+
+    h3 {
+      font-size: 15px;
+      color: var(--purple);
+      margin: 0 0 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: white;
+      border: 2px solid var(--pale);
+      border-radius: 20px;
+      padding: 22px;
+      min-width: 0;
+      box-shadow: 0 5px 20px #34226b0b;
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      border: 0;
+      background: var(--purple);
+      color: white;
+      border-radius: 11px;
+      padding: 11px 17px;
+      font: 700 13px Poppins;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+    }
+
+    .btn.yellow {
+      background: var(--yellow);
+      color: #222;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #6a647e;
+      font-weight: 600;
+      text-align: center;
+      margin: 5px 0;
+    }
+
+    .discussion {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--ghost);
+      border: 1px solid var(--pale);
+      border-radius: 13px;
+      padding: 13px;
+      margin: 10px 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .number {
+      flex: none;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      background: var(--purple);
+      color: white;
+      border-radius: 9px;
+      font-weight: 800;
+    }
+
+    .brain {
+      padding: 13px;
+      background: var(--ghost);
+      border: 1px solid var(--pale);
+      border-radius: 13px;
+      margin: 12px 0;
+    }
+
+    .brain p {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option {
+      min-height: 59px;
+      background: white;
+      border: 2px solid #e0dbf0;
+      border-radius: 12px;
+      padding: 9px;
+      font: 700 12px Poppins;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .option:hover:not(:disabled) {
+      border-color: var(--purple);
+    }
+
+    .option.correct {
+      border-color: var(--green);
+      background: #eaf9f1;
+    }
+
+    .option.wrong {
+      border-color: var(--coral);
+      background: #fff0f1;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .feedback {
+      text-align: center;
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .done {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 16px auto 0;
+      padding: 11px 17px;
+      background: white;
+      border: 2px solid var(--pale);
+      border-radius: 12px;
+      width: max-content;
+      max-width: 100%;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .done input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--purple);
+    }
+
+    .status {
+      color: var(--purple);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      min-height: 25px;
+    }
+
+    /* OFFICIAL MAKECODE BLOCK IMAGES */
+
+    .mc-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 25px;
+      overflow: hidden;
+    }
+
+    .mc-block img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 52px;
+      object-fit: contain;
+    }
+
+    .block-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 67px;
+      padding: 7px;
+    }
+
+    .block-option .mc-block img {
+      max-height: 48px;
+    }
+
+    .block-area {
+      background: #f8f7ff;
+      border: 1px solid #e1dcf2;
+      border-radius: 12px;
+      padding: 9px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .block-area .mc-block img {
+      max-height: 65px;
+    }
+
+    .mc-block.loading,
+    .mc-block.error {
+      font-size: 11px;
+      color: #777;
+      text-align: center;
+    }
+
+    /* MICRO:BIT */
+
+    .board {
+      position: relative;
+      width: 285px;
+      height: 225px;
+      background: #273143;
+      border: 6px solid #172030;
+      border-radius: 27px 27px 11px 11px;
+      box-shadow: 0 12px 22px #0002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .board:after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      width: 87%;
+      height: 14px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #d9b65b 0 27px,
+        #273143 27px 36px
+      );
+    }
+
+    .board-logo {
+      position: absolute;
+      top: 8px;
+      color: #e7c35b;
+      font-size: 24px;
+    }
+
+    .led-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 15px);
+      gap: 7px;
+      background: #111721;
+      padding: 15px;
+      border-radius: 9px;
+    }
+
+    .led {
+      width: 15px;
+      height: 15px;
+      background: #4b4a54;
+      border-radius: 50%;
+    }
+
+    .led.on {
+      background: #ff515b;
+      box-shadow: 0 0 9px #ff515b;
+    }
+
+    .micro-btn {
+      position: absolute;
+      top: 96px;
+      width: 36px;
+      height: 36px;
+      border: 4px solid #89929e;
+      border-radius: 50%;
+      background: #101725;
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .micro-btn.a {
+      left: 12px;
+    }
+
+    .micro-btn.b {
+      right: 12px;
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .progress span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd8f4;
+    }
+
+    .progress span.active {
+      background: var(--purple);
+    }
+
+    .mood-picker {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .mood-picker button {
+      border: 2px solid var(--pale);
+      border-radius: 12px;
+      background: var(--ghost);
+      padding: 10px 15px;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin: 0 14px 12px;
+      background: white;
+      border: 1px solid var(--pale);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer button {
+      background: var(--purple);
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 17px;
+      font: 700 12px Poppins;
+      cursor: pointer;
+    }
+
+    footer button:disabled {
+      opacity: 0.3;
+    }
+
+    #counter {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 750px) {
+      main {
+        align-items: flex-start;
+        padding: 12px;
+      }
+
+      .grid,
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      header strong {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="logo">ALPHAGEN LEARNING</span>
+      <strong>Micro:bit</strong>
+    </div>
+
+    <span style="font-size: 12px; font-weight: 700">
+      Interactive Programming
+    </span>
+  </header>
+
+  <main>
+
+    <!-- SLIDE 1: INTRODUCTION -->
+
+    <section class="slide active">
+
+      <div class="tag">Micro:bit · Animations</div>
+
+      <h1>
+        Interactive Programming<br />
+        <span style="color: var(--purple)">
+          & Animations
+        </span>
+      </h1>
+
+      <div class="panel center"
+           style="max-width: 720px; margin: auto">
+
+        <div style="font-size: 52px">✨ 🐰 😜</div>
+
+        <button class="btn yellow" onclick="nextSlide()">
+          Let's Create →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SLIDE 2: QUICK REVISION -->
+
+    <section class="slide">
+
+      <div class="tag">Quick Revision</div>
+
+      <h2>What Do You Remember?</h2>
+
+      <div class="panel"
+           style="max-width: 790px; margin: auto">
+
+        <div class="brain">
+
+          <p>1. Which MakeCode block displays text?</p>
+
+          <div class="options">
+
+            <button class="option block-option"
+                    onclick="choose(this, true)">
+
+              <div
+                class="mc-block"
+                data-code='basic.showString("Hello!")'>
+              </div>
+
+            </button>
+
+            <button class="option block-option"
+                    onclick="choose(this, false)">
+
+              <div
+                class="mc-block"
+                data-code="basic.showNumber(5)">
+              </div>
+
+            </button>
+
+          </div>
+
+          <div class="feedback"></div>
+
+        </div>
+
+        <div class="brain">
+
+          <p>2. Which MakeCode block displays an LED picture?</p>
+
+          <div class="options">
+
+            <button class="option block-option"
+                    onclick="choose(this, false)">
+
+              <div
+                class="mc-block"
+                data-code="basic.pause(100)">
+              </div>
+
+            </button>
+
+            <button class="option block-option"
+                    onclick="choose(this, true)">
+
+              <div
+                class="mc-block"
+                data-code="basic.showIcon(IconNames.Heart)">
+              </div>
+
+            </button>
+
+          </div>
+
+          <div class="feedback"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SLIDE 3: ANIMATED ANIMAL -->
+
+    <section class="slide">
+
+      <div class="tag">Project 1 · Animated Animal</div>
+
+      <h2>Bring Your Animal to Life 🐰</h2>
+
+      <div class="grid">
+
+        <div class="panel center">
+
+          <div class="board">
+
+            <span class="board-logo">◆</span>
+
+            <div class="led-grid" id="animalLED"></div>
+
+          </div>
+
+          <div class="status" id="animalStatus">
+            Bunny
+          </div>
+
+          <div class="actions">
+
+            <button class="btn" onclick="startAnimal()">
+              ▶ Animate
+            </button>
+
+            <button class="btn yellow" onclick="stopAnimal()">
+              Stop
+            </button>
+
+          </div>
+
+          <div class="progress" id="animalProgress">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+        </div>
+
+        <div class="panel">
+
+          <h3>Brainstorm Before Coding</h3>
+
+          <div class="discussion">
+
+            <span class="number">1</span>
+
+            <span>
+              Which LEDs should change to make the ears move?
+            </span>
+
+          </div>
+
+          <div class="discussion">
+
+            <span class="number">2</span>
+
+            <span>
+              How can we make the animal move faster?
+            </span>
+
+          </div>
+
+          <div class="brain">
+
+            <p>Which block lets us draw our own LED picture?</p>
+
+            <div class="options">
+
+              <button class="option block-option"
+                      onclick="choose(this, false)">
+
+                <div
+                  class="mc-block"
+                  data-code="basic.showNumber(3)">
+                </div>
+
+              </button>
+
+              <button class="option block-option"
+                      onclick="choose(this, true)">
+
+                <div
+                  class="mc-block"
+                  data-code="basic.showLeds(`
+                    # . . . #
+                    # . . . #
+                    # # # # #
+                    # . # . #
+                    . # # # .
+                  `)">
+                </div>
+
+              </button>
+
+            </div>
+
+            <div class="feedback"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <label class="done">
+
+        <input type="checkbox" onchange="markDone(this)" />
+
+        Animated Animal Done
+
+      </label>
+
+    </section>
+
+
+    <!-- SLIDE 4: FLASHING EMOTIONS -->
+
+    <section class="slide">
+
+      <div class="tag">Project 2 · Flashing Emotions</div>
+
+      <h2>Make Emotions Flash!</h2>
+
+      <div class="grid">
+
+        <div class="panel center">
+
+          <div class="board">
+
+            <span class="board-logo">◆</span>
+
+            <div class="led-grid" id="flashingLED"></div>
+
+          </div>
+
+          <div class="status" id="flashingStatus">
+            Ready!
+          </div>
+
+          <div class="actions">
+
+            <button class="btn" onclick="startFlashing()">
+              ▶ Start
+            </button>
+
+            <button class="btn yellow" onclick="stopFlashing()">
+              Stop
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="panel">
+
+          <h3>Brainstorm Before Coding</h3>
+
+          <div class="discussion">
+
+            <span class="number">1</span>
+
+            <span>
+              How can we alternate between happy and sad faces?
+            </span>
+
+          </div>
+
+          <div class="discussion">
+
+            <span class="number">2</span>
+
+            <span>
+              What makes the display go blank between faces?
+            </span>
+
+          </div>
+
+          <div class="brain">
+
+            <p>Which block clears the LED display?</p>
+
+            <div class="options">
+
+              <button class="option block-option"
+                      onclick="choose(this, true)">
+
+                <div
+                  class="mc-block"
+                  data-code="basic.clearScreen()">
+                </div>
+
+              </button>
+
+              <button class="option block-option"
+                      onclick="choose(this, false)">
+
+                <div
+                  class="mc-block"
+                  data-code="basic.showNumber(0)">
+                </div>
+
+              </button>
+
+            </div>
+
+            <div class="feedback"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <label class="done">
+
+        <input type="checkbox" onchange="markDone(this)" />
+
+        Flashing Emotions Done
+
+      </label>
+
+    </section>
+
+
+    <!-- SLIDE 5: GET SILLY -->
+
+    <section class="slide">
+
+      <div class="tag">Project 3 · Get Silly</div>
+
+      <h2>Let's Get Silly! 😜</h2>
+
+      <div class="grid">
+
+        <div class="panel center">
+
+          <div class="board">
+
+            <span class="board-logo">◆</span>
+
+            <button class="micro-btn a"
+                    onclick="sillyFace('wink')">
+              A
+            </button>
+
+            <div class="led-grid" id="sillyLED"></div>
+
+            <button class="micro-btn b"
+                    onclick="sillyFace('tongue')">
+              B
+            </button>
+
+          </div>
+
+          <div class="mood-picker">
+
+            <button onclick="sillyFace('wink')">
+              😉
+            </button>
+
+            <button onclick="sillyFace('tongue')">
+              😛
+            </button>
+
+            <button onclick="sillyFace('surprised')">
+              😲
+            </button>
+
+          </div>
+
+          <button class="btn" onclick="playSillySequence()">
+            ▶ Silly Animation
+          </button>
+
+          <div class="status" id="sillyStatus">
+            Choose a silly face
+          </div>
+
+        </div>
+
+        <div class="panel">
+
+          <h3>Your Coding Challenge</h3>
+
+          <div class="discussion">
+
+            <span class="number">1</span>
+
+            <span>Design three funny LED faces.</span>
+
+          </div>
+
+          <div class="discussion">
+
+            <span class="number">2</span>
+
+            <span>
+              Assign a different face to each button event.
+            </span>
+
+          </div>
+
+          <div class="discussion">
+
+            <span class="number">3</span>
+
+            <span>
+              Can you animate two faces using Pause?
+            </span>
+
+          </div>
+
+          <div class="brain">
+
+            <p>
+              Which block should contain the animation if it
+              starts when A is pressed?
+            </p>
+
+            <div class="options">
+
+              <button class="option block-option"
+                      onclick="choose(this, true)">
+
+                <div
+                  class="mc-block"
+                  data-code="input.onButtonPressed(Button.A, function () {})">
+                </div>
+
+              </button>
+
+              <button class="option block-option"
+                      onclick="choose(this, false)">
+
+                <div
+                  class="mc-block"
+                  data-code="basic.forever(function () {})">
+                </div>
+
+              </button>
+
+            </div>
+
+            <div class="feedback"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <label class="done">
+
+        <input type="checkbox" onchange="markDone(this)" />
+
+        Get Silly Done
+
+      </label>
+
+    </section>
+
+
+    <!-- SLIDE 6: FINAL QUIZ -->
+
+    <section class="slide">
+
+      <div class="tag">Final Challenge</div>
+
+      <h2>Knowledge Check</h2>
+
+      <div class="panel"
+           style="max-width: 790px; margin: auto">
+
+        <p class="note" id="quizProgress"></p>
+
+        <h3 id="quizQuestion"
+            style="color: var(--ink); font-size: 18px">
+        </h3>
+
+        <div class="options" id="quizOptions"></div>
+
+        <div class="feedback" id="quizFeedback"></div>
+
+        <div class="actions" style="margin-top: 16px">
+
+          <button class="btn"
+                  id="quizNext"
+                  onclick="nextQuestion()"
+                  disabled>
+
+            Next →
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- NAVIGATION -->
+
+  <footer>
+
+    <button id="prevBtn" onclick="prevSlide()">
+      ← Previous
+    </button>
+
+    <span id="counter">1 / 6</span>
+
+    <button id="nextBtn" onclick="nextSlide()">
+      Next →
+    </button>
+
+  </footer>
+
+
+  <script>
+
+    /* =====================================
+       MAKECODE RENDERER
+    ===================================== */
+
+    const MAKECODE_ORIGIN = "https://makecode.microbit.org";
+
+    let rendererReady = false;
+    let rendererFrame = null;
+    let renderId = 0;
+
+    const pending = new Map();
+    const renderQueue = [];
+    const blockCache = new Map();
+
+    function initRenderer() {
+
+      rendererFrame = document.createElement("iframe");
+
+      rendererFrame.src =
+        MAKECODE_ORIGIN + "/--docs?render=1&lang=en";
+
+      rendererFrame.title = "MakeCode renderer";
+
+      rendererFrame.style.cssText =
+        "position:absolute;left:-10000px;top:0;width:1px;height:1px;border:0";
+
+      document.body.appendChild(rendererFrame);
+
+    }
+
+    function renderBlock(element) {
+
+      if (element.dataset.requested === "true") return;
+
+      const code = element.dataset.code;
+
+      if (!code) return;
+
+      element.dataset.requested = "true";
+
+      if (blockCache.has(code)) {
+
+        showBlock(element, blockCache.get(code));
+
+        return;
+
+      }
+
+      element.classList.add("loading");
+
+      element.textContent = "Loading block...";
+
+      const id = "mc-" + ++renderId;
+
+      pending.set(id, { element, code });
+
+      renderQueue.push(id);
+
+      flushQueue();
+
+    }
+
+    function flushQueue() {
+
+      if (!rendererReady || !rendererFrame) return;
+
+      while (renderQueue.length) {
+
+        const id = renderQueue.shift();
+
+        const item = pending.get(id);
+
+        if (!item) continue;
+
+        rendererFrame.contentWindow.postMessage(
+          {
+            type: "renderblocks",
+            id,
+            code: item.code,
+            options: {
+              snippetMode: true
+            }
+          },
+          MAKECODE_ORIGIN
+        );
+
+      }
+
+    }
+
+    function showBlock(element, uri) {
+
+      element.classList.remove("loading", "error");
+
+      element.textContent = "";
+
+      const img = document.createElement("img");
+
+      img.src = uri;
+
+      img.alt = "MakeCode block";
+
+      element.appendChild(img);
+
+    }
+
+    window.addEventListener("message", (event) => {
+
+      if (event.origin !== MAKECODE_ORIGIN) return;
+
+      const msg = event.data;
+
+      if (!msg || msg.source !== "makecode") return;
+
+      if (msg.type === "renderready") {
+
+        rendererReady = true;
+
+        flushQueue();
+
+        return;
+
+      }
+
+      if (msg.type === "renderblocks") {
+
+        const item = pending.get(msg.id);
+
+        if (!item) return;
+
+        pending.delete(msg.id);
+
+        let uri = msg.uri;
+
+        if (!uri && msg.svg) {
+
+          uri =
+            "data:image/svg+xml;charset=utf-8," +
+            encodeURIComponent(msg.svg);
+
+        }
+
+        if (uri) {
+
+          blockCache.set(item.code, uri);
+
+          showBlock(item.element, uri);
+
+        } else {
+
+          item.element.classList.remove("loading");
+
+          item.element.classList.add("error");
+
+          item.element.textContent = "Block unavailable";
+
+        }
+
+      }
+
+    });
+
+    function renderBlocksIn(root) {
+
+      root
+        .querySelectorAll(".mc-block[data-code]")
+        .forEach(renderBlock);
+
+    }
+
+
+    /* =====================================
+       NAVIGATION
+    ===================================== */
+
+    const slides = [...document.querySelectorAll(".slide")];
+
+    let current = 0;
+
+    let quizStarted = false;
+
+    function updateSlide() {
+
+      stopAllAnimations();
+
+      slides.forEach((slide, i) => {
+
+        slide.classList.toggle("active", i === current);
+
+      });
+
+      document.getElementById("counter").textContent =
+        `${current + 1} / ${slides.length}`;
+
+      document.getElementById("prevBtn").disabled =
+        current === 0;
+
+      document.getElementById("nextBtn").disabled =
+        current === slides.length - 1;
+
+      if (current === slides.length - 1 && !quizStarted) {
+
+        quizStarted = true;
+
+        renderQuiz();
+
+      }
+
+      renderBlocksIn(slides[current]);
+
+      window.scrollTo(0, 0);
+
+    }
+
+    function nextSlide() {
+
+      if (current < slides.length - 1) {
+
+        current++;
+
+        updateSlide();
+
+      }
+
+    }
+
+    function prevSlide() {
+
+      if (current > 0) {
+
+        current--;
+
+        updateSlide();
+
+      }
+
+    }
+
+
+    /* =====================================
+       CONFETTI AND ACTIVITY COMPLETION
+    ===================================== */
+
+    function celebrate() {
+
+      if (typeof confetti === "function") {
+
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: {
+            y: 0.65
+          }
+        });
+
+      }
+
+    }
+
+    function markDone(box) {
+
+      if (box.checked) celebrate();
+
+    }
+
+    function choose(btn, correct) {
+
+      const group = btn.closest(".brain");
+
+      if (group.dataset.answered) return;
+
+      group.dataset.answered = "true";
+
+      const buttons = [
+        ...group.querySelectorAll(".option")
+      ];
+
+      buttons.forEach((b) => {
+
+        b.disabled = true;
+
+      });
+
+      btn.classList.add(
+        correct ? "correct" : "wrong"
+      );
+
+      if (!correct) {
+
+        const answer = buttons.find((b) =>
+
+          b.getAttribute("onclick")?.includes("true")
+
+        );
+
+        if (answer) {
+
+          answer.classList.add("correct");
+
+        }
+
+      }
+
+      group.querySelector(".feedback").textContent =
+        correct
+          ? "Correct!"
+          : "The correct answer is highlighted.";
+
+      if (correct) celebrate();
+
+    }
+
+
+    /* =====================================
+       LED PATTERNS
+    ===================================== */
+
+    const patterns = {
+
+      blank: [
+        "00000",
+        "00000",
+        "00000",
+        "00000",
+        "00000"
+      ],
+
+      happy: [
+        "00000",
+        "01010",
+        "00000",
+        "10001",
+        "01110"
+      ],
+
+      sad: [
+        "00000",
+        "01010",
+        "00000",
+        "01110",
+        "10001"
+      ],
+
+      surprised: [
+        "01010",
+        "00000",
+        "00100",
+        "01010",
+        "00100"
+      ],
+
+      wink: [
+        "00000",
+        "01110",
+        "00001",
+        "10001",
+        "01110"
+      ],
+
+      tongue: [
+        "00000",
+        "01010",
+        "00000",
+        "01110",
+        "00100"
+      ],
+
+      bunny1: [
+        "10001",
+        "10001",
+        "11111",
+        "10101",
+        "01110"
+      ],
+
+      bunny2: [
+        "01010",
+        "01010",
+        "11111",
+        "10101",
+        "01110"
+      ],
+
+      bunny3: [
+        "00000",
+        "10001",
+        "11111",
+        "10101",
+        "01110"
+      ]
+
+    };
+
+    function drawLED(id, pattern) {
+
+      const grid = document.getElementById(id);
+
+      if (!grid) return;
+
+      const rows = patterns[pattern] || patterns.blank;
+
+      grid.innerHTML = rows
+        .join("")
+        .split("")
+        .map((v) =>
+          `<div class="led${v === "1" ? " on" : ""}"></div>`
+        )
+        .join("");
+
+    }
+
+
+    /* =====================================
+       ANIMATION TIMERS
+    ===================================== */
+
+    let animalTimer = null;
+    let flashingTimer = null;
+    let sillyTimer = null;
+
+    function stopAllAnimations() {
+
+      clearInterval(animalTimer);
+      clearInterval(flashingTimer);
+      clearInterval(sillyTimer);
+
+    }
+
+
+    /* =====================================
+       PROJECT 1: ANIMATED ANIMAL
+    ===================================== */
+
+    let animalFrame = 0;
+
+    const animalFrames = [
+      "bunny1",
+      "bunny2",
+      "bunny3"
+    ];
+
+    function showAnimalFrame() {
+
+      drawLED(
+        "animalLED",
+        animalFrames[animalFrame]
+      );
+
+      document
+        .querySelectorAll("#animalProgress span")
+        .forEach((dot, i) => {
+
+          dot.classList.toggle(
+            "active",
+            i === animalFrame
+          );
+
+        });
+
+      document.getElementById("animalStatus").textContent =
+        "Frame " + (animalFrame + 1);
+
+      animalFrame =
+        (animalFrame + 1) % animalFrames.length;
+
+    }
+
+    function startAnimal() {
+
+      clearInterval(animalTimer);
+
+      animalFrame = 0;
+
+      showAnimalFrame();
+
+      animalTimer = setInterval(
+        showAnimalFrame,
+        480
+      );
+
+    }
+
+    function stopAnimal() {
+
+      clearInterval(animalTimer);
+
+      document.getElementById("animalStatus").textContent =
+        "Stopped";
+
+    }
+
+
+    /* =====================================
+       PROJECT 2: FLASHING EMOTIONS
+    ===================================== */
+
+    const flashingFrames = [
+
+      {
+        pattern: "happy",
+        label: "Happy"
+      },
+
+      {
+        pattern: "blank",
+        label: "Clear Screen"
+      },
+
+      {
+        pattern: "sad",
+        label: "Sad"
+      },
+
+      {
+        pattern: "blank",
+        label: "Clear Screen"
+      }
+
+    ];
+
+    let flashingIndex = 0;
+
+    function startFlashing() {
+
+      clearInterval(flashingTimer);
+
+      flashingIndex = 0;
+
+      function tick() {
+
+        const frame = flashingFrames[flashingIndex];
+
+        drawLED(
+          "flashingLED",
+          frame.pattern
+        );
+
+        document.getElementById("flashingStatus").textContent =
+          frame.label;
+
+        flashingIndex =
+          (flashingIndex + 1) % flashingFrames.length;
+
+      }
+
+      tick();
+
+      flashingTimer = setInterval(tick, 550);
+
+    }
+
+    function stopFlashing() {
+
+      clearInterval(flashingTimer);
+
+      drawLED("flashingLED", "blank");
+
+      document.getElementById("flashingStatus").textContent =
+        "Stopped";
+
+    }
+
+
+    /* =====================================
+       PROJECT 3: GET SILLY
+    ===================================== */
+
+    function sillyFace(type) {
+
+      clearInterval(sillyTimer);
+
+      drawLED("sillyLED", type);
+
+      const labels = {
+
+        wink: "Winking!",
+
+        tongue: "Silly Tongue!",
+
+        surprised: "Surprised!"
+
+      };
+
+      document.getElementById("sillyStatus").textContent =
+        labels[type];
+
+    }
+
+    function playSillySequence() {
+
+      clearInterval(sillyTimer);
+
+      const frames = [
+        "wink",
+        "tongue",
+        "surprised"
+      ];
+
+      let index = 0;
+
+      function tick() {
+
+        drawLED("sillyLED", frames[index]);
+
+        document.getElementById("sillyStatus").textContent =
+          "Frame " + (index + 1);
+
+        index = (index + 1) % frames.length;
+
+      }
+
+      tick();
+
+      sillyTimer = setInterval(tick, 500);
+
+    }
+
+
+    /* =====================================
+       FINAL QUIZ
+    ===================================== */
+
+    const questions = [
+
+      {
+        q: "Which block lets you draw your own LED picture?",
+
+        options: [
+
+          {
+            code: "basic.showNumber(5)"
+          },
+
+          {
+            code: `basic.showLeds(\`
+              # . . . #
+              # . . . #
+              # # # # #
+              # . # . #
+              . # # # .
+            \`)`
+          }
+
+        ],
+
+        answer: 1,
+
+        explanation:
+          "Show LEDs lets you design your own picture."
+      },
+
+
+      {
+        q: "Which block repeats an animation continuously?",
+
+        options: [
+
+          {
+            code: "basic.forever(function () {})"
+          },
+
+          {
+            code: "basic.pause(100)"
+          }
+
+        ],
+
+        answer: 0,
+
+        explanation:
+          "Forever repeats the animation continuously."
+      },
+
+
+      {
+        q: "Which block clears the display between emotions?",
+
+        options: [
+
+          {
+            code: "basic.showNumber(0)"
+          },
+
+          {
+            code: "basic.clearScreen()"
+          }
+
+        ],
+
+        answer: 1,
+
+        explanation:
+          "Clear Screen turns off all the LEDs."
+      },
+
+
+      {
+        q: "Which block starts an animation when Button A is pressed?",
+
+        options: [
+
+          {
+            code:
+              "input.onButtonPressed(Button.A, function () {})"
+          },
+
+          {
+            code:
+              "input.onButtonPressed(Button.B, function () {})"
+          }
+
+        ],
+
+        answer: 0,
+
+        explanation:
+          "On Button A Pressed runs the code when A is pressed."
+      },
+
+
+      {
+        q: "Your animal animation is too slow. What should you do?",
+
+        options: [
+
+          {
+            text: "Increase the Pause time"
+          },
+
+          {
+            text: "Decrease the Pause time"
+          }
+
+        ],
+
+        answer: 1,
+
+        explanation:
+          "A shorter pause makes animation faster."
+      }
+
+    ];
+
+    let quizIndex = 0;
+
+    let quizAnswered = false;
+
+    function renderQuiz() {
+
+      quizAnswered = false;
+
+      const q = questions[quizIndex];
+
+      document.getElementById("quizProgress").textContent =
+        `Question ${quizIndex + 1} of ${questions.length}`;
+
+      document.getElementById("quizQuestion").textContent =
+        q.q;
+
+      document.getElementById("quizFeedback").textContent =
+        "";
+
+      const area = document.getElementById("quizOptions");
+
+      area.innerHTML = "";
+
+      q.options.forEach((option, i) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        if (option.code) {
+
+          button.classList.add("block-option");
+
+          const block = document.createElement("div");
+
+          block.className = "mc-block";
+
+          block.dataset.code = option.code;
+
+          button.appendChild(block);
+
+        } else {
+
+          button.textContent = option.text;
+
+        }
+
+        button.onclick = () => answerQuiz(i);
+
+        area.appendChild(button);
+
+      });
+
+      renderBlocksIn(area);
+
+      const next = document.getElementById("quizNext");
+
+      next.disabled = true;
+
+      next.textContent =
+        quizIndex === questions.length - 1
+          ? "Finish Lesson 🎉"
+          : "Next →";
+
+    }
+
+    function answerQuiz(index) {
+
+      if (quizAnswered) return;
+
+      quizAnswered = true;
+
+      const q = questions[quizIndex];
+
+      document
+        .querySelectorAll("#quizOptions .option")
+        .forEach((button, i) => {
+
+          button.disabled = true;
+
+          if (i === q.answer) {
+
+            button.classList.add("correct");
+
+          }
+
+          if (i === index && index !== q.answer) {
+
+            button.classList.add("wrong");
+
+          }
+
+        });
+
+      document.getElementById("quizFeedback").textContent =
+        (index === q.answer ? "Correct! " : "Not quite. ") +
+        q.explanation;
+
+      if (index === q.answer) celebrate();
+
+      document.getElementById("quizNext").disabled = false;
+
+    }
+
+    function nextQuestion() {
+
+      if (!quizAnswered) return;
+
+      if (quizIndex < questions.length - 1) {
+
+        quizIndex++;
+
+        renderQuiz();
+
+      } else {
+
+        celebrate();
+
+        document.getElementById("quizFeedback").textContent =
+          "Lesson Complete! 🎉";
+
+        document.getElementById("quizNext").disabled = true;
+
+      }
+
+    }
+
+
+    /* =====================================
+       INITIALIZE
+    ===================================== */
+
+    drawLED("animalLED", "bunny1");
+
+    drawLED("flashingLED", "happy");
+
+    drawLED("sillyLED", "wink");
+
+    initRenderer();
+
+    updateSlide();
+
+  </script>
+
+</body>
+</html>
